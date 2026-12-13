@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-05 View bill. Guests can only open their own bills. -->
+<VBox fx:controller="GUI.Controllers.BillDialogController" prefWidth="460.0" spacing="10.0" styleClass="dialog" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <HBox alignment="BOTTOM_LEFT">
+      <Label fx:id="lblTitle" styleClass="dialog-title" text="Bill B000" />
+      <Region HBox.hgrow="ALWAYS" />
+      <Label fx:id="lblPaymentStatus" styleClass="field-label" text="Unpaid" />
+   </HBox>
+   <Region styleClass="plain-divider">
+      <VBox.margin><Insets bottom="4.0" top="4.0" /></VBox.margin>
+   </Region>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Reservation" /><Label fx:id="lblRef" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Guest" /><Label fx:id="lblGuest" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Room" /><Label fx:id="lblRoom" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Stay" /><Label fx:id="lblStay" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Status" /><Label fx:id="lblStatus" styleClass="detail-value" wrapText="true" /></HBox>
+
+   <VBox spacing="8.0" styleClass="note-box">
+      <VBox.margin><Insets top="6.0" /></VBox.margin>
+         <HBox><Label styleClass="detail-key" text="Room charges" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblCharges" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Extras" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblExtras" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Fees" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblFees" styleClass="detail-value" text="0.00" /></HBox>
+      <Region styleClass="plain-divider" />
+         <HBox><Label styleClass="detail-total" text="Total" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblTotal" styleClass="detail-total" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Paid" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblPaid" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-total" text="Balance due" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBalance" styleClass="detail-total" text="0.00" /></HBox>
+   </VBox>
+
+   <Label styleClass="field-label" text="Payments">
+      <VBox.margin><Insets top="6.0" /></VBox.margin>
+   </Label>
+   <ListView fx:id="lstPayments" prefHeight="90.0" />
+   <HBox alignment="CENTER_RIGHT">
+      <VBox.margin><Insets top="8.0" /></VBox.margin>
+      <Button fx:id="btnClose" onAction="#handleClose" cancelButton="true" defaultButton="true" mnemonicParsing="false" styleClass="button-secondary" text="Close" />
+   </HBox>
+</VBox>

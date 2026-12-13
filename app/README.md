@@ -1,8 +1,13 @@
-# Hotel Management System: Stage 1 (Backend)
+# Hotel Management System
 
-Plain Java backend built from the SWENG class diagram. There is no JavaFX code yet. Stage 2 adds the FXML screens and stage 3 adds the controllers.
+Java backend built from the SWENG class diagram, with a JavaFX front end.
 
-## Open it in IntelliJ
+- **Backend** (stage 1): all the hotel rules. See the sections below.
+- **Screens and controllers** (stages 2 and 3): `src/GUI`. See `src/GUI/README.md` for the screen list and how to run the app.
+
+To start the app, run `src/GUI/CODE/Launcher.java` after adding the JavaFX SDK as a library.
+
+## Open it in IntelliJ (backend only)
 
 1. Create a new **Java** project (JDK 17 or newer).
 2. Copy everything inside this `src` folder into the project's `src` folder.

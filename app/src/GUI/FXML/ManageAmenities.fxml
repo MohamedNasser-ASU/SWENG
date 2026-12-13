@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-23 Manage amenities: add or rename amenities, and assign them to rooms. -->
+<BorderPane fx:controller="GUI.Controllers.ManageAmenitiesController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="StaffSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Amenities" />
+            <Label styleClass="page-subtitle" text="Room features such as Wi-Fi or a balcony. Guests can filter by them. They add no charge." />
+         </VBox>
+         <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <!-- Left: the hotel's amenities -->
+            <VBox prefWidth="400.0" spacing="12.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label styleClass="panel-title" text="All amenities" />
+               <ListView fx:id="lstAmenities" VBox.vgrow="ALWAYS" />
+               <VBox spacing="5.0">
+                  <Label styleClass="field-label" text="Name" />
+                  <TextField fx:id="txtAmenityName" promptText="e.g. Balcony" />
+               </VBox>
+               <Label fx:id="lblAmenityMessage" styleClass="error-label" wrapText="true" />
+               <HBox spacing="10.0">
+                  <Button fx:id="btnAddAmenity" onAction="#handleAddAmenity" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-primary" text="Add amenity" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnRenameAmenity" onAction="#handleRenameAmenity" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-secondary" text="Rename selected" HBox.hgrow="ALWAYS" />
+               </HBox>
+            </VBox>
+
+            <!-- Right: assign to a room -->
+            <VBox prefWidth="400.0" spacing="12.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label styleClass="panel-title" text="Assign to a room" />
+               <VBox spacing="5.0">
+                  <Label styleClass="field-label" text="Room" />
+                  <ComboBox fx:id="cbRoom" maxWidth="1.7976931348623157E308" promptText="Choose a room" />
+               </VBox>
+               <Label styleClass="field-label" text="This room has" />
+               <ListView fx:id="lstRoomAmenities" VBox.vgrow="ALWAYS" />
+               <VBox spacing="5.0">
+                  <Label styleClass="field-label" text="Add amenity" />
+                  <ComboBox fx:id="cbAmenity" maxWidth="1.7976931348623157E308" promptText="Choose an amenity" />
+               </VBox>
+               <Label fx:id="lblAssignMessage" styleClass="error-label" wrapText="true" />
+               <Button fx:id="btnAssign" onAction="#handleAssign" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-primary" text="Assign to room" />
+            </VBox>
+         </HBox>
+      </VBox>
+   </center>
+</BorderPane>

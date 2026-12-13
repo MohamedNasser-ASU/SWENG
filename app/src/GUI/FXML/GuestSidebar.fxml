@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Sidebar shared by every guest page (included with fx:include).
+     The controller highlights the open page by adding the "nav-button-active" style class. -->
+<VBox fx:controller="GUI.Controllers.GuestSidebarController" prefWidth="240.0" spacing="2.0" styleClass="sidebar" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <HBox alignment="CENTER_LEFT" spacing="10.0">
+      <padding><Insets left="6.0" /></padding>
+      <StackPane styleClass="logo-badge">
+         <Label styleClass="logo-letter" text="H" />
+      </StackPane>
+      <Label styleClass="sidebar-app-name" text="Hotel Management" />
+   </HBox>
+   <VBox spacing="2.0">
+      <VBox.margin><Insets bottom="14.0" left="6.0" top="24.0" /></VBox.margin>
+      <Label fx:id="lblUserName" styleClass="sidebar-user-name" text="Guest name" />
+      <Label styleClass="sidebar-user-role" text="Guest" />
+   </VBox>
+   <Region styleClass="side-divider">
+      <VBox.margin><Insets bottom="6.0" /></VBox.margin>
+   </Region>
+
+   <Label styleClass="sidebar-section" text="BOOKINGS" />
+   <Button fx:id="btnSearchRooms" onAction="#handleSearchRooms" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Search rooms" />
+   <Button fx:id="btnMyBookings" onAction="#handleMyBookings" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="My bookings" />
+
+   <Label styleClass="sidebar-section" text="ACCOUNT" />
+   <Button fx:id="btnMyProfile" onAction="#handleMyProfile" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="My profile" />
+
+   <Region VBox.vgrow="ALWAYS" />
+   <Button fx:id="btnLogout" onAction="#handleLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Log out" />
+</VBox>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-10 Make reservation. Opened from Search rooms with the chosen room and dates filled in.
+     The price updates whenever the dates, guests or extras change. -->
+<BorderPane fx:controller="GUI.Controllers.MakeReservationController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="GuestSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Book a room" />
+            <Label styleClass="page-subtitle" text="Check your stay, add any extras, then confirm the booking." />
+         </VBox>
+
+         <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <!-- Left: the stay -->
+            <VBox spacing="16.0" HBox.hgrow="ALWAYS">
+               <VBox spacing="12.0" styleClass="panel">
+                  <Label styleClass="panel-title" text="Your stay" />
+                  <HBox spacing="8.0">
+                     <Label styleClass="detail-key" text="Room" />
+                     <Label fx:id="lblRoom" styleClass="detail-value" text="Room number and type" />
+                  </HBox>
+                  <HBox spacing="8.0">
+                     <Label styleClass="detail-key" text="Amenities" />
+                     <Label fx:id="lblAmenities" styleClass="detail-value" text="Amenities of the room" wrapText="true" />
+                  </HBox>
+                  <HBox alignment="BOTTOM_LEFT" spacing="14.0">
+                     <VBox.margin><Insets top="4.0" /></VBox.margin>
+                     <VBox spacing="5.0">
+                        <Label styleClass="field-label" text="Arrival" />
+                        <DatePicker fx:id="dpCheckIn" prefWidth="160.0" />
+                     </VBox>
+                     <VBox spacing="5.0">
+                        <Label styleClass="field-label" text="Departure" />
+                        <DatePicker fx:id="dpCheckOut" prefWidth="160.0" />
+                     </VBox>
+                     <VBox spacing="5.0">
+                        <Label styleClass="field-label" text="Guests" />
+                        <Spinner fx:id="spGuests" prefWidth="80.0" />
+                     </VBox>
+                  </HBox>
+               </VBox>
+
+               <VBox spacing="10.0" styleClass="panel">
+                  <Label styleClass="panel-title" text="Extras" />
+                  <Label styleClass="hint-text" text="Each extra is charged once for the whole stay." />
+                  <!-- The controller adds one CheckBox per extra here, e.g. "Breakfast  (300.00)" -->
+                  <VBox fx:id="boxExtras" spacing="8.0" />
+               </VBox>
+            </VBox>
+
+            <!-- Right: the price -->
+            <VBox maxHeight="-Infinity" prefWidth="340.0" spacing="10.0" styleClass="panel">
+               <Label styleClass="panel-title" text="Price" />
+               <HBox>
+                  <Label styleClass="detail-key" text="Price per night" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblNightlyRate" styleClass="detail-value" text="0.00" />
+               </HBox>
+               <HBox>
+                  <Label styleClass="detail-key" text="Nights" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblNights" styleClass="detail-value" text="0" />
+               </HBox>
+               <HBox>
+                  <Label styleClass="detail-key" text="Room charges" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblRoomCharges" styleClass="detail-value" text="0.00" />
+               </HBox>
+               <HBox>
+                  <Label styleClass="detail-key" text="Extras" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblExtrasTotal" styleClass="detail-value" text="0.00" />
+               </HBox>
+               <Region styleClass="plain-divider" />
+               <HBox>
+                  <Label styleClass="detail-total" text="Total" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblTotal" styleClass="detail-total" text="0.00" />
+               </HBox>
+               <Label fx:id="lblError" styleClass="error-label" wrapText="true" />
+               <Button fx:id="btnConfirmBooking" onAction="#handleConfirmBooking" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-primary" text="Confirm booking" />
+               <Button fx:id="btnBack" onAction="#handleBack" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="button-secondary" text="Back to search" />
+            </VBox>
+         </HBox>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-15 View room records (Receptionist and Hotel Admin). Read only. -->
+<BorderPane fx:controller="GUI.Controllers.RoomRecordsController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="StaffSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+            <VBox spacing="2.0">
+               <Label styleClass="page-title" text="Rooms" />
+               <Label styleClass="page-subtitle" text="Room numbers, types, rates and current status." />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="cbType" prefWidth="160.0" promptText="All types" />
+            <ComboBox fx:id="cbStatus" prefWidth="170.0" promptText="Any status" />
+         </HBox>
+
+         <TableView fx:id="tblRooms" VBox.vgrow="ALWAYS">
+            <columns>
+               <TableColumn fx:id="colRoomNo" prefWidth="70.0" text="Room" />
+               <TableColumn fx:id="colType" prefWidth="130.0" text="Type" />
+               <TableColumn fx:id="colCapacity" prefWidth="70.0" text="Sleeps" />
+               <TableColumn fx:id="colRate" prefWidth="110.0" text="Price / night" />
+               <TableColumn fx:id="colService" prefWidth="120.0" text="Service" />
+               <TableColumn fx:id="colOccupancy" prefWidth="170.0" text="Today" />
+               <TableColumn fx:id="colAmenities" prefWidth="330.0" text="Amenities" />
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+            <placeholder><Label styleClass="hint-text" text="No rooms match these filters." /></placeholder>
+         </TableView>
+         <Label fx:id="lblCount" styleClass="hint-text" />
+      </VBox>
+   </center>
+</BorderPane>

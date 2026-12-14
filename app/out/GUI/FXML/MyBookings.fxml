@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-11 View booking history and UC-06 View reservation details.
+     From the selected booking the guest can change dates (UC-12), cancel (UC-13),
+     check out (UC-19/20) or view the bill (UC-05). The controller enables only the actions
+     that fit the booking's status. -->
+<BorderPane fx:controller="GUI.Controllers.MyBookingsController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="GuestSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <HBox alignment="BOTTOM_LEFT">
+            <VBox spacing="2.0">
+               <Label styleClass="page-title" text="My bookings" />
+               <Label styleClass="page-subtitle" text="Upcoming stays, past stays and cancelled bookings." />
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="cbShow" prefWidth="170.0" promptText="All bookings" />
+         </HBox>
+
+         <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tblBookings" HBox.hgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colRef" prefWidth="80.0" text="Reference" />
+                  <TableColumn fx:id="colRoom" prefWidth="70.0" text="Room" />
+                  <TableColumn fx:id="colCheckIn" prefWidth="100.0" text="Arrival" />
+                  <TableColumn fx:id="colCheckOut" prefWidth="100.0" text="Departure" />
+                  <TableColumn fx:id="colTotal" prefWidth="90.0" text="Total" />
+                  <TableColumn fx:id="colStatus" prefWidth="100.0" text="Status" />
+               </columns>
+               <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+               <placeholder><Label styleClass="hint-text" text="You have no bookings yet." /></placeholder>
+            </TableView>
+
+            <VBox prefWidth="330.0" spacing="9.0" styleClass="panel">
+               <Label styleClass="panel-title" text="Booking details" />
+               <Label fx:id="lblNoSelection" styleClass="hint-text" text="Select a booking to see its details." />
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Reference" /><Label fx:id="lblRef" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Room" /><Label fx:id="lblRoom" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Arrival" /><Label fx:id="lblCheckIn" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Departure" /><Label fx:id="lblCheckOut" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Nights" /><Label fx:id="lblNights" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Guests" /><Label fx:id="lblGuests" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Extras" /><Label fx:id="lblExtras" styleClass="detail-value" wrapText="true" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Total" /><Label fx:id="lblTotal" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Cancellation fee" /><Label fx:id="lblFee" styleClass="detail-value" /></HBox>
+               <HBox spacing="8.0"><Label styleClass="detail-key" text="Status" /><Label fx:id="lblStatus" styleClass="detail-value" /></HBox>
+               <Region VBox.vgrow="ALWAYS" />
+               <Label fx:id="lblMessage" styleClass="success-label" wrapText="true" />
+               <HBox spacing="8.0">
+                  <Button fx:id="btnChangeDates" onAction="#handleChangeDates" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-secondary" text="Change dates" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnCancelBooking" onAction="#handleCancelBooking" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-secondary" text="Cancel booking" HBox.hgrow="ALWAYS" />
+               </HBox>
+               <HBox spacing="8.0">
+                  <Button fx:id="btnViewBill" onAction="#handleViewBill" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-secondary" text="View bill" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="btnCheckOut" onAction="#handleCheckOut" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefWidth="140.0" styleClass="button-primary" text="Check out" HBox.hgrow="ALWAYS" />
+               </HBox>
+            </VBox>
+         </HBox>
+      </VBox>
+   </center>
+</BorderPane>

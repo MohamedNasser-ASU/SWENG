@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-24 Manage cancellation policy. -->
+<BorderPane fx:controller="GUI.Controllers.CancellationPolicySettingsController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="StaffSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Cancellation policy" />
+            <Label styleClass="page-subtitle" text="Decide until when guests can cancel for free, and the fee after that." />
+         </VBox>
+         <VBox maxWidth="640.0" spacing="18.0">
+            <VBox spacing="8.0" styleClass="panel">
+               <Label styleClass="panel-title" text="Current policy" />
+               <Label fx:id="lblCurrentPolicy" styleClass="detail-value" text="The current rule is shown here." wrapText="true" />
+            </VBox>
+
+            <VBox spacing="14.0" styleClass="panel">
+               <Label styleClass="panel-title" text="Change the policy" />
+               <HBox spacing="14.0">
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <Label styleClass="field-label" text="Free cancellation until (days before arrival)" wrapText="true" />
+                     <TextField fx:id="txtDeadlineDays" promptText="e.g. 3" />
+                  </VBox>
+                  <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                     <Label styleClass="field-label" text="Fee for later cancellations" wrapText="true" />
+                     <TextField fx:id="txtFee" promptText="e.g. 500" />
+                  </VBox>
+               </HBox>
+               <VBox spacing="4.0" styleClass="note-box">
+                  <Label styleClass="field-label" text="How it works" />
+                  <Label styleClass="muted-text" text="Cancelling at least this many days before arrival is free. Cancelling later costs the fee. A stay cannot be cancelled on or after its arrival day." wrapText="true" />
+               </VBox>
+               <Label fx:id="lblMessage" styleClass="error-label" wrapText="true" />
+               <HBox alignment="CENTER_RIGHT">
+                  <Button fx:id="btnSavePolicy" onAction="#handleSavePolicy" mnemonicParsing="false" styleClass="button-primary" text="Save policy" />
+               </HBox>
+            </VBox>
+         </VBox>
+      </VBox>
+   </center>
+</BorderPane>

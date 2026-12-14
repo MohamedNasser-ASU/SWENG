@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Sidebar shared by every staff page (included with fx:include).
+     The controller hides the section the signed-in role does not use:
+     receptionists see Front desk, the hotel admin sees Administration.
+     It also highlights the open page with the "nav-button-active" style class. -->
+<VBox fx:controller="GUI.Controllers.StaffSidebarController" prefWidth="240.0" spacing="2.0" styleClass="sidebar" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <HBox alignment="CENTER_LEFT" spacing="10.0">
+      <padding><Insets left="6.0" /></padding>
+      <StackPane styleClass="logo-badge">
+         <Label styleClass="logo-letter" text="H" />
+      </StackPane>
+      <Label styleClass="sidebar-app-name" text="Hotel Management" />
+   </HBox>
+   <VBox spacing="2.0">
+      <VBox.margin><Insets bottom="12.0" left="6.0" top="22.0" /></VBox.margin>
+      <Label fx:id="lblUserName" styleClass="sidebar-user-name" text="Staff name" />
+      <Label fx:id="lblUserRole" styleClass="sidebar-user-role" text="Receptionist" />
+   </VBox>
+   <Region styleClass="side-divider">
+      <VBox.margin><Insets bottom="4.0" /></VBox.margin>
+   </Region>
+
+   <!-- Receptionist only -->
+   <VBox fx:id="boxFrontDesk" spacing="2.0">
+      <Label styleClass="sidebar-section" text="FRONT DESK" />
+      <Button fx:id="btnArrivalsDepartures" onAction="#handleArrivalsDepartures" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Arrivals and departures" />
+   </VBox>
+
+   <!-- Hotel admin only -->
+   <VBox fx:id="boxAdmin" spacing="2.0">
+      <Label styleClass="sidebar-section" text="ADMINISTRATION" />
+      <Button fx:id="btnOverview" onAction="#handleOverview" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Overview" />
+      <Button fx:id="btnManageRooms" onAction="#handleManageRooms" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Manage rooms" />
+      <Button fx:id="btnManageRoomTypes" onAction="#handleManageRoomTypes" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Room types" />
+      <Button fx:id="btnManageAmenities" onAction="#handleManageAmenities" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Amenities" />
+      <Button fx:id="btnPolicy" onAction="#handlePolicy" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Cancellation policy" />
+      <Button fx:id="btnManageStaff" onAction="#handleManageStaff" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Staff accounts" />
+      <Button fx:id="btnBillRecords" onAction="#handleBillRecords" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Bills" />
+   </VBox>
+
+   <!-- Both roles -->
+   <Label styleClass="sidebar-section" text="RECORDS" />
+   <Button fx:id="btnGuestRecords" onAction="#handleGuestRecords" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Guests" />
+   <Button fx:id="btnRoomRecords" onAction="#handleRoomRecords" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Rooms" />
+   <Button fx:id="btnReservationRecords" onAction="#handleReservationRecords" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Reservations" />
+
+   <Label styleClass="sidebar-section" text="ACCOUNT" />
+   <Button fx:id="btnMyProfile" onAction="#handleMyProfile" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="My profile" />
+
+   <Region VBox.vgrow="ALWAYS" />
+   <Button fx:id="btnLogout" onAction="#handleLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" styleClass="nav-button" text="Log out" />
+</VBox>

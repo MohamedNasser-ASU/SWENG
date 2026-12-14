@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-09 View room details. Opened from Search rooms. -->
+<VBox fx:controller="GUI.Controllers.RoomDetailsDialogController" prefWidth="440.0" spacing="10.0" styleClass="dialog" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <Label fx:id="lblTitle" styleClass="dialog-title" text="Room 000" />
+   <Label fx:id="lblSubtitle" styleClass="muted-text" text="Room type" />
+   <Region styleClass="plain-divider">
+      <VBox.margin><Insets bottom="4.0" top="4.0" /></VBox.margin>
+   </Region>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Type" /><Label fx:id="lblType" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Sleeps" /><Label fx:id="lblCapacity" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Price per night" /><Label fx:id="lblRate" styleClass="detail-value" wrapText="true" /></HBox>
+      <HBox spacing="8.0"><Label styleClass="detail-key" text="Base price of type" /><Label fx:id="lblBasePrice" styleClass="detail-value" wrapText="true" /></HBox>
+   <Label styleClass="field-label" text="Amenities">
+      <VBox.margin><Insets top="6.0" /></VBox.margin>
+   </Label>
+   <!-- The controller adds one Label per amenity here -->
+   <FlowPane fx:id="fpAmenities" hgap="12.0" vgap="6.0" />
+   <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <VBox.margin><Insets top="14.0" /></VBox.margin>
+      <Button fx:id="btnClose" onAction="#handleClose" cancelButton="true" mnemonicParsing="false" styleClass="button-secondary" text="Close" />
+      <Button fx:id="btnBook" onAction="#handleBook" defaultButton="true" mnemonicParsing="false" styleClass="button-primary" text="Book this room" />
+   </HBox>
+</VBox>

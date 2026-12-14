@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- UC-19 Check out guest and UC-20 Record payment.
+     Used by the guest (own stay) and by the receptionist (on the guest's behalf).
+     No money is transferred: the payment is only recorded on the bill. -->
+<VBox fx:controller="GUI.Controllers.CheckoutDialogController" prefWidth="460.0" spacing="10.0" styleClass="dialog" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <Label styleClass="dialog-title" text="Check out" />
+   <Label fx:id="lblStay" styleClass="muted-text" text="Guest, room and stay dates" wrapText="true" />
+   <Region styleClass="plain-divider">
+      <VBox.margin><Insets bottom="4.0" top="4.0" /></VBox.margin>
+   </Region>
+
+   <VBox spacing="8.0">
+         <HBox><Label styleClass="detail-key" text="Room charges" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblCharges" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Extras" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblExtras" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Fees" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblFees" styleClass="detail-value" text="0.00" /></HBox>
+      <Region styleClass="plain-divider" />
+         <HBox><Label styleClass="detail-key" text="Total" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblTotal" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-key" text="Paid so far" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblPaid" styleClass="detail-value" text="0.00" /></HBox>
+         <HBox><Label styleClass="detail-total" text="Balance due" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblBalance" styleClass="detail-total" text="0.00" /></HBox>
+   </VBox>
+
+   <!-- Payment: shown only while a balance is due -->
+   <VBox fx:id="boxPayment" spacing="6.0" styleClass="note-box">
+      <VBox.margin><Insets top="6.0" /></VBox.margin>
+      <Label styleClass="field-label" text="Record a payment" />
+      <HBox spacing="10.0">
+         <TextField fx:id="txtAmount" promptText="Amount" HBox.hgrow="ALWAYS" />
+         <Button fx:id="btnRecordPayment" onAction="#handleRecordPayment" mnemonicParsing="false" styleClass="button-secondary" text="Record payment" />
+      </HBox>
+      <Label styleClass="hint-text" text="The amount cannot be more than the balance due." wrapText="true" />
+   </VBox>
+
+   <Label fx:id="lblMessage" styleClass="error-label" wrapText="true" />
+   <HBox alignment="CENTER_RIGHT" spacing="10.0">
+      <Button fx:id="btnClose" onAction="#handleClose" cancelButton="true" mnemonicParsing="false" styleClass="button-secondary" text="Close" />
+      <Button fx:id="btnCompleteCheckout" onAction="#handleCompleteCheckout" mnemonicParsing="false" styleClass="button-primary" text="Complete checkout" />
+   </HBox>
+</VBox>

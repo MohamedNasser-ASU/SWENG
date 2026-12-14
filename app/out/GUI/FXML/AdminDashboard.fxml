@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Hotel admin home page: UC-28 View hotel summary. -->
+<BorderPane fx:controller="GUI.Controllers.AdminDashboardController" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../CSS/styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <fx:include fx:id="sidebar" source="StaffSidebar.fxml" />
+   </left>
+   <center>
+      <VBox spacing="18.0" styleClass="content-area">
+         <VBox spacing="2.0">
+            <Label styleClass="page-title" text="Overview" />
+            <Label styleClass="page-subtitle" text="Hotel activity for today, based on the current records." />
+         </VBox>
+         <HBox spacing="14.0">
+            <VBox prefWidth="200.0" spacing="4.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label fx:id="lblOccupied" styleClass="stat-value" text="0" />
+               <Label styleClass="stat-label" text="Occupied rooms" />
+            </VBox>
+            <VBox prefWidth="200.0" spacing="4.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label fx:id="lblArrivals" styleClass="stat-value" text="0" />
+               <Label styleClass="stat-label" text="Expected arrivals" />
+            </VBox>
+            <VBox prefWidth="200.0" spacing="4.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label fx:id="lblDepartures" styleClass="stat-value" text="0" />
+               <Label styleClass="stat-label" text="Due departures" />
+            </VBox>
+            <VBox prefWidth="200.0" spacing="4.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label fx:id="lblInService" styleClass="stat-value" text="0" />
+               <Label styleClass="stat-label" text="Rooms in service" />
+            </VBox>
+            <VBox prefWidth="200.0" spacing="4.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label fx:id="lblTotalRooms" styleClass="stat-value" text="0" />
+               <Label styleClass="stat-label" text="Total rooms" />
+            </VBox>
+         </HBox>
+
+         <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+            <VBox spacing="10.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label styleClass="panel-title" text="Arriving today" />
+               <TableView fx:id="tblArrivals" VBox.vgrow="ALWAYS">
+                  <columns>
+                     <TableColumn fx:id="colArrRef" prefWidth="80.0" text="Reference" />
+                     <TableColumn fx:id="colArrGuest" prefWidth="160.0" text="Guest" />
+                     <TableColumn fx:id="colArrRoom" prefWidth="70.0" text="Room" />
+                     <TableColumn fx:id="colArrNights" prefWidth="70.0" text="Nights" />
+                  </columns>
+                  <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                  <placeholder><Label styleClass="hint-text" text="No arrivals today." /></placeholder>
+               </TableView>
+            </VBox>
+            <VBox spacing="10.0" styleClass="panel" HBox.hgrow="ALWAYS">
+               <Label styleClass="panel-title" text="Leaving today" />
+               <TableView fx:id="tblDepartures" VBox.vgrow="ALWAYS">
+                  <columns>
+                     <TableColumn fx:id="colDepRef" prefWidth="80.0" text="Reference" />
+                     <TableColumn fx:id="colDepGuest" prefWidth="160.0" text="Guest" />
+                     <TableColumn fx:id="colDepRoom" prefWidth="70.0" text="Room" />
+                     <TableColumn fx:id="colDepTotal" prefWidth="90.0" text="Total" />
+                  </columns>
+                  <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+                  <placeholder><Label styleClass="hint-text" text="No departures today." /></placeholder>
+               </TableView>
+            </VBox>
+         </HBox>
+      </VBox>
+   </center>
+</BorderPane>
